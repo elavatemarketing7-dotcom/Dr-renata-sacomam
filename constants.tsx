@@ -35,6 +35,17 @@ export const IMAGES = {
     "https://i.imgur.com/YgdPXgp.png",
     "https://i.imgur.com/9BHGfVS.png"
   ],
+  featured: [
+    "https://i.imgur.com/XYBHOoe.png",
+    "https://i.imgur.com/lbGgVni.png",
+    "https://i.imgur.com/FbaepOl.png",
+    "https://i.imgur.com/noeNRSE.png",
+    "https://i.imgur.com/Y0tuZAS.png",
+    "https://i.imgur.com/qzSANhA.png",
+    "https://i.imgur.com/w0DjFer.png",
+    "https://i.imgur.com/55b2cgp.png",
+    "https://i.imgur.com/5Mrf20T.png"
+  ],
   lifestyle: [
     "https://i.imgur.com/XYBHOoe.png",
     "https://i.imgur.com/lbGgVni.png",

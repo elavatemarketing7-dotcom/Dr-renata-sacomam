@@ -11,7 +11,6 @@ import {
   X, 
   MessageCircle,
   MapPin,
-  Clock,
   Sparkles,
   ShieldCheck,
   Heart,
@@ -71,41 +70,43 @@ const Quiz: React.FC<{
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onSkip} />
+      <div className="absolute inset-0 bg-black/85 backdrop-blur-md" onClick={onSkip} />
       
       <motion.div 
         initial={{ opacity: 0, scale: 0.9, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="relative w-full max-w-sm glass-card rounded-[2.5rem] shadow-2xl pt-16 pb-8 px-6"
+        className="relative w-full max-w-sm glass-card rounded-[3rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] pt-20 pb-6 px-6"
       >
-        {/* Floating Hero Photo with Premium Frame */}
-        <div className="absolute -top-16 left-1/2 -translate-x-1/2">
-           <div className="relative w-32 h-32 md:w-36 md:h-36 rounded-full p-1.5 bg-gradient-to-tr from-[#B68D40] via-white to-[#B68D40] shadow-2xl animate-floating">
-              <div className="w-full h-full rounded-full border-4 border-white overflow-hidden shadow-inner">
-                <img 
-                  src={IMAGES.quizPortrait} 
-                  className="w-full h-full object-cover"
-                  alt="Dra. Renata Sacomam"
-                />
+        {/* ULTRA-PREMIUM FLOATING HERO PHOTO */}
+        <div className="absolute -top-16 left-1/2 -translate-x-1/2 z-20">
+           <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1.5 bg-gradient-to-tr from-[#B68D40] via-white to-[#B68D40] shadow-[0_15px_35px_rgba(182,141,64,0.6)] animate-floating">
+              <div className="w-full h-full rounded-full border-[4px] border-white p-0.5 overflow-hidden">
+                <div className="w-full h-full rounded-full border border-[#B68D40]/20 overflow-hidden bg-[#FDFBF7]">
+                  <img 
+                    src={IMAGES.quizPortrait} 
+                    className="w-full h-full object-cover object-[center_20%] scale-[1.25] translate-y-1"
+                    alt="Dra. Renata Sacomam"
+                  />
+                </div>
               </div>
-              {/* Decorative Sparkle */}
-              <div className="absolute top-2 right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md animate-pulse">
-                <Sparkles className="w-3 h-3 text-[#B68D40]" />
+              <div className="absolute -bottom-1 -right-1 bg-white p-1.5 rounded-full shadow-md border border-[#B68D40]/20">
+                <Sparkles className="w-3.5 h-3.5 text-[#B68D40]" />
               </div>
            </div>
         </div>
 
-        <div className="text-center mb-6 mt-4">
-           <span className="text-[10px] uppercase tracking-[0.4em] text-[#B68D40] font-black block mb-1">Dra. Renata Sacomam</span>
-           <h2 className="text-lg font-serif-premium font-bold text-[#1A1A1A]">Avaliação de Perfil Exclusiva</h2>
+        <div className="text-center mb-4 mt-4">
+           <span className="text-[9px] uppercase tracking-[0.4em] text-[#B68D40] font-black block mb-1">Dra. Renata Sacomam</span>
+           <h2 className="text-base font-serif-premium font-bold text-[#1A1A1A] leading-tight">Avaliação Personalizada</h2>
         </div>
 
-        <div className="mb-8">
-          <div className="h-1.5 w-full bg-gray-100/30 rounded-full overflow-hidden">
+        <div className="mb-5 px-6">
+          <div className="h-1 w-full bg-gray-100/10 rounded-full overflow-hidden">
             <motion.div 
-              className="h-full bg-gradient-to-r from-[#B68D40] to-[#D4AF37]" 
+              className="h-full bg-gradient-to-r from-[#B68D40] to-[#E5C100]" 
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
+              transition={{ duration: 0.4 }}
             />
           </div>
         </div>
@@ -113,25 +114,27 @@ const Quiz: React.FC<{
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 15 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-4"
+            exit={{ opacity: 0, x: -15 }}
+            className="space-y-3"
           >
-            <h3 className="text-xl font-serif-premium font-medium text-[#1A1A1A] leading-tight text-center px-2">
+            <h3 className="text-lg font-serif-premium font-medium text-[#1A1A1A] leading-tight text-center px-1 italic">
               {QUIZ_QUESTIONS[currentStep].text}
             </h3>
 
-            <div className="space-y-2 pt-2">
+            <div className="grid grid-cols-1 gap-2 pt-1">
               {QUIZ_QUESTIONS[currentStep].options.map((option, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleAnswer(option)}
-                  className="w-full text-left p-4 rounded-2xl border border-gray-100 bg-white/60 hover:border-[#B68D40] hover:bg-white transition-all duration-300 group flex items-center justify-between shadow-sm active:scale-95"
+                  className="w-full text-left p-3 rounded-2xl border border-gray-100/40 bg-white/40 hover:border-[#B68D40] hover:bg-white transition-all duration-300 group flex items-center justify-between shadow-sm active:scale-95"
                 >
-                  <span className="text-gray-700 font-medium text-xs md:text-sm group-hover:text-[#1A1A1A]">{option}</span>
-                  <div className="w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center group-hover:border-[#B68D40] group-hover:bg-[#B68D40]/5 transition-all">
-                    <ChevronRight className="w-3 h-3 text-gray-300 group-hover:text-[#B68D40]" />
+                  <span className="text-gray-700 font-medium text-[11px] group-hover:text-[#1A1A1A] group-hover:font-bold leading-tight flex-1 pr-2">
+                    {option}
+                  </span>
+                  <div className="flex-shrink-0 w-5 h-5 rounded-full border border-gray-100 flex items-center justify-center group-hover:bg-[#B68D40] group-hover:border-[#B68D40] transition-all">
+                    <ChevronRight className="w-2.5 h-2.5 text-gray-300 group-hover:text-white" />
                   </div>
                 </button>
               ))}
@@ -139,8 +142,8 @@ const Quiz: React.FC<{
           </motion.div>
         </AnimatePresence>
 
-        <button onClick={onSkip} className="mt-8 w-full text-center text-[10px] text-gray-400 font-bold uppercase tracking-[0.3em] hover:text-[#B68D40] transition-colors">
-           Pular para o site direto
+        <button onClick={onSkip} className="mt-5 w-full text-center text-[9px] text-gray-400 font-bold uppercase tracking-[0.3em] hover:text-[#B68D40] transition-all">
+           Ir direto para o site
         </button>
       </motion.div>
     </div>
@@ -157,41 +160,46 @@ const Result: React.FC<{
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="w-full h-full md:h-auto md:max-w-md bg-white md:rounded-[3rem] shadow-2xl flex flex-col overflow-hidden"
+        className="w-full h-full md:h-auto md:max-w-md bg-white md:rounded-[3.5rem] shadow-2xl flex flex-col overflow-hidden"
       >
-        <div className="relative h-1/3 md:h-72 w-full flex-shrink-0">
+        <div className="relative h-[38%] md:h-72 w-full flex-shrink-0 bg-gray-50 overflow-hidden">
            <img 
-            src={IMAGES.expert[0]} 
+            src={IMAGES.quizPortrait} 
             alt="Dra Renata" 
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-[center_20%] scale-[1.2]"
            />
            <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+           <div className="absolute top-4 left-4">
+             <span className="bg-white/90 backdrop-blur-md text-[#B68D40] text-[8px] font-black uppercase tracking-[0.3em] px-3 py-1.5 rounded-full shadow-lg border border-[#B68D40]/10">
+               Perfil Analisado
+             </span>
+           </div>
         </div>
 
-        <div className="p-8 flex flex-col justify-between flex-grow">
-          <div className="space-y-4 text-center">
-            <div className="flex flex-col items-center">
-              <span className="text-[#B68D40] font-bold text-[10px] uppercase tracking-[0.4em] mb-2">Análise de Perfil</span>
-              <div className="h-0.5 w-12 bg-[#B68D40] rounded-full mb-6 opacity-30"></div>
+        <div className="p-5 md:p-10 flex flex-col justify-between flex-grow">
+          <div className="space-y-3 text-center">
+            <div className="space-y-1">
+              <span className="text-[#B68D40] font-bold text-[9px] uppercase tracking-[0.4em]">Você é a Paciente ideal.</span>
+              <div className="h-0.5 w-10 bg-[#B68D40] mx-auto rounded-full opacity-30"></div>
             </div>
-            <h2 className="text-2xl md:text-3xl font-serif-premium text-[#1A1A1A] leading-tight font-bold">
-              Perfil Compatível. <br/><span className="italic text-[#B68D40]">Você é a Paciente ideal.</span>
+            <h2 className="text-xl md:text-2xl font-serif-premium text-[#1A1A1A] leading-tight font-bold">
+              Perfil Compatível.
             </h2>
-            <p className="text-gray-500 italic text-xs md:text-sm leading-relaxed px-4">
+            <p className="text-gray-500 italic text-[10px] md:text-xs leading-relaxed px-4">
               "Com base nas suas respostas, o Método da <strong>Dra. Renata Sacomam</strong> consegue entregar exatamente a naturalidade e segurança que você procura."
             </p>
           </div>
 
-          <div className="space-y-3 pt-8">
-            <Button variant="secondary" onClick={onWhatsApp} className="w-full py-4 text-xs uppercase font-black tracking-widest" icon={<CheckCircle2 className="w-4 h-4" />}>
+          <div className="space-y-2 pt-4">
+            <Button variant="secondary" onClick={onWhatsApp} className="w-full py-4 text-[10px] uppercase font-black tracking-widest shadow-xl" icon={<CheckCircle2 className="w-3.5 h-3.5" />}>
               1- Enviar minha avaliação DRA.
             </Button>
             
-            <Button variant="whatsapp" onClick={onWhatsApp} className="w-full py-4 text-xs uppercase font-black tracking-widest" icon={<MessageCircle className="w-4 h-4" />}>
+            <Button variant="whatsapp" onClick={onWhatsApp} className="w-full py-4 text-[10px] uppercase font-black tracking-widest" icon={<MessageCircle className="w-3.5 h-3.5" />}>
               2- CHAMAR NO WHATS SEM COMPROMISSO
             </Button>
 
-            <button onClick={onContinue} className="w-full text-center text-gray-300 text-[10px] font-bold py-4 uppercase tracking-[0.2em] hover:text-[#B68D40] transition-colors">
+            <button onClick={onContinue} className="w-full text-center text-gray-300 text-[9px] font-bold py-3 uppercase tracking-[0.2em] hover:text-[#B68D40] transition-colors">
               3- NÃO ENVIAR E CONTINUAR NO SITE
             </button>
           </div>
@@ -203,7 +211,7 @@ const Result: React.FC<{
 
 const Lightbox: React.FC<{ src: string; onClose: () => void }> = ({ src, onClose }) => (
   <div className="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4" onClick={onClose}>
-    <button className="absolute top-6 right-6 text-white bg-white/10 p-2 rounded-full backdrop-blur-md">
+    <button className="absolute top-6 right-6 text-white bg-white/10 p-2 rounded-full backdrop-blur-md transition-transform hover:scale-110">
       <X className="w-8 h-8" />
     </button>
     <img src={src} alt="Resultado" className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" />
@@ -215,12 +223,12 @@ const Lightbox: React.FC<{ src: string; onClose: () => void }> = ({ src, onClose
 const Navbar: React.FC = () => (
   <nav className="fixed top-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
     <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <span className="text-lg md:text-xl font-serif-premium font-bold tracking-tight text-[#1A1A1A]">
+      <span className="text-base md:text-xl font-serif-premium font-bold tracking-tight text-[#1A1A1A]">
         Dra. <span className="text-[#B68D40]">Renata Sacomam</span>
       </span>
       <a 
         href={EXPERT_DATA.whatsapp} 
-        className="bg-[#1A1A1A] text-white px-5 py-2 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest hover:bg-black transition-all shadow-lg active:scale-95"
+        className="bg-[#1A1A1A] text-white px-5 py-2 rounded-full text-[9px] md:text-xs font-black uppercase tracking-widest hover:bg-black transition-all shadow-lg active:scale-95"
       >
         Agendar
       </a>
@@ -237,58 +245,90 @@ const LandingPage: React.FC = () => {
 
   return (
     <div className="pt-16">
-      {/* Hero Section */}
-      <section className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden px-6 pb-12 pt-6">
+      {/* Hero Section - Cleanest implementation with Expert Photo clearly visible behind text */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 pb-24 md:pb-0">
         <div className="absolute inset-0 -z-10">
-           <img 
+           {/* THE PHOTO - High brilliance, clearly positioned behind the phrases */}
+           <motion.img 
+            initial={{ scale: 1.05, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
             src={IMAGES.hero} 
-            alt="Dra Renata" 
-            className="w-full h-full object-cover object-[center_20%] md:object-[center_15%]"
+            alt="Dra Renata Sacomam Hero" 
+            className="w-full h-full object-cover object-[center_12%] md:object-[center_10%] brightness-[1.03]"
            />
-           <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF7] via-[#FDFBF7]/30 to-black/20" />
+           {/* Subtle, clean gradient overlay to ensure text legibility while letting the expert shine */}
+           <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF7] via-[#FDFBF7]/30 to-white/10" />
+           {/* Responsive gradient for desktop reading flow */}
+           <div className="absolute inset-y-0 left-0 w-full md:w-1/2 bg-gradient-to-r from-[#FDFBF7]/40 via-transparent to-transparent hidden md:block" />
         </div>
 
-        <div className="max-w-4xl w-full text-center md:text-left space-y-6 pt-16 md:pt-0">
+        <div className="max-w-4xl w-full text-center md:text-left z-10 space-y-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="space-y-6"
+          >
+            {/* Elegant, clean top label */}
+            <div className="flex justify-center md:justify-start">
+              <span className="text-[#B68D40] font-black text-[10px] md:text-xs uppercase tracking-[0.6em] drop-shadow-sm">
+                Naturalidade & Exclusividade
+              </span>
+            </div>
+
+            <div className="space-y-2">
+               <h2 className="text-xl md:text-3xl font-serif-premium text-[#1A1A1A]/80 italic font-medium leading-none">
+                 Eu sou a
+               </h2>
+               <h1 className="text-5xl md:text-8xl font-serif-premium text-[#1A1A1A] leading-[1.05] font-bold">
+                 Dra. Renata Sacomam
+               </h1>
+            </div>
+            
+            <p className="text-base md:text-2xl text-gray-700 font-light max-w-xl leading-relaxed mx-auto md:mx-0 drop-shadow-sm">
+              Especialista em realçar sua beleza natural com sofisticação e a segurança que você merece.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-3"
+            transition={{ delay: 0.8, duration: 1 }}
+            className="flex flex-col md:flex-row items-center gap-6 pt-4"
           >
-            <span className="text-[#B68D40] font-black text-[10px] uppercase tracking-[0.5em] drop-shadow-sm">Naturalidade & Exclusividade</span>
-            <h1 className="text-4xl md:text-7xl font-serif-premium text-[#1A1A1A] leading-tight font-bold">
-              Eu sou a <br/>
-              <span className="italic font-normal text-[#B68D40]">Dra. Renata Sacomam</span>
-            </h1>
-            <p className="text-base md:text-xl text-gray-800 font-light max-w-lg leading-relaxed mx-auto md:mx-0">
-              Transformando sua autoestima através de uma harmonização facial que respeita sua essência.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-col md:flex-row items-center gap-4 pt-4"
-          >
-            <Button variant="secondary" onClick={openWhatsApp} className="w-full md:w-auto px-10 shadow-2xl">
-              SABER MAIS SOBRE A CONSULTA
+            <Button variant="secondary" onClick={openWhatsApp} className="w-full md:w-auto px-12 py-6 text-sm md:text-lg shadow-[0_20px_40px_rgba(182,141,64,0.35)] font-black tracking-widest">
+              AGENDAR CONSULTA GRATUITA NO WHATSAPP
             </Button>
-            <p className="text-[10px] text-gray-400 font-black tracking-[0.3em] uppercase">
-              Primeira Avaliação em Caarapó
-            </p>
+            <div className="flex flex-col items-center md:items-start opacity-70">
+               <p className="text-[10px] text-gray-600 font-black tracking-[0.4em] uppercase">
+                 Sem compromisso em Caarapó
+               </p>
+               <div className="h-[1px] w-12 bg-[#B68D40] mt-1"></div>
+            </div>
           </motion.div>
         </div>
+
+        {/* Scroll indicator for desktop */}
+        <motion.div 
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:block opacity-30"
+        >
+          <div className="w-5 h-8 border border-[#1A1A1A] rounded-full flex justify-center p-1">
+            <div className="w-1 h-1.5 bg-[#1A1A1A] rounded-full"></div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* Authority Section - Compact */}
+      {/* Authority Section - Personal and Human */}
       <section className="py-16 md:py-24 px-6 bg-[#FDFBF7]">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="relative order-2 md:order-1">
              <div className="absolute -inset-3 border border-[#B68D40]/20 rounded-[2.5rem] transform rotate-1" />
              <img 
               src={IMAGES.expert[1]} 
-              alt="Dra Renata" 
+              alt="Dra Renata Sacomam em atendimento" 
               className="relative w-full rounded-[2rem] shadow-xl"
              />
           </div>
@@ -321,9 +361,9 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Results - Compact Grid */}
-      <section className="py-16 md:py-24 px-6 bg-white rounded-[3rem] mx-2 md:mx-6 shadow-sm border border-gray-50">
-        <div className="max-w-6xl mx-auto text-center mb-10 space-y-3">
+      {/* Results Gallery - Elegance */}
+      <section className="py-12 md:py-24 px-6 bg-white rounded-[3rem] mx-2 md:mx-6 shadow-sm border border-gray-50">
+        <div className="max-w-6xl mx-auto text-center mb-12 space-y-3">
            <span className="text-[#B68D40] font-black text-[10px] uppercase tracking-[0.5em]">Resultados Reais</span>
            <h2 className="text-3xl md:text-5xl font-serif-premium text-[#1A1A1A] italic">A arte da transformação</h2>
         </div>
@@ -336,7 +376,7 @@ const LandingPage: React.FC = () => {
               className="aspect-square rounded-3xl overflow-hidden shadow-md cursor-pointer relative group"
               onClick={() => setSelectedImg(src)}
             >
-              <img src={src} alt={`Resultado ${i}`} className="w-full h-full object-cover" />
+              <img src={src} alt={`Resultado Harmonização ${i}`} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                  <div className="bg-white/20 backdrop-blur-md p-2 rounded-full border border-white/30">
                    <ChevronRight className="text-white w-5 h-5" />
@@ -345,16 +385,13 @@ const LandingPage: React.FC = () => {
             </motion.div>
           ))}
         </div>
-        
-        <div className="mt-10 text-center">
-           <Button variant="outline" onClick={openWhatsApp} className="mx-auto text-[10px] py-4 px-10 tracking-[0.2em] font-black uppercase">
-             Explorar mais no WhatsApp
-           </Button>
+        <div className="mt-8 text-center">
+          <p className="text-[10px] text-gray-400 font-medium italic">Resultados podem variar de pessoa para pessoa.</p>
         </div>
       </section>
 
-      {/* Why Section - Premium Dark */}
-      <section className="py-20 px-6 bg-[#1A1A1A] text-white rounded-[4rem] mx-2 md:mx-6 mt-16 overflow-hidden">
+      {/* Why Cards - Premium Dark Mode */}
+      <section className="py-16 md:py-24 px-6 bg-[#1A1A1A] text-white rounded-[4rem] mx-2 md:mx-6 mt-16 overflow-hidden">
         <div className="max-w-6xl mx-auto text-center relative">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#B68D40]/10 rounded-full blur-[100px] -z-10" />
           
@@ -363,24 +400,24 @@ const LandingPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
             {DIFFERENTIATORS.map((item, i) => (
               <div key={i} className="p-8 bg-white/5 rounded-3xl border border-white/10 space-y-4 hover:bg-white/10 transition-colors group">
-                <div className="w-12 h-12 bg-[#B68D40] rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                  {i === 0 && <Sparkles className="w-6 h-6" />}
-                  {i === 1 && <ShieldCheck className="w-6 h-6" />}
-                  {i === 2 && <Heart className="w-6 h-6" />}
-                  {i === 3 && <UserCheck className="w-6 h-6" />}
+                <div className="w-10 h-10 md:w-12 md:h-12 bg-[#B68D40] rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                  {i === 0 && <Sparkles className="w-5 h-5 md:w-6 md:h-6" />}
+                  {i === 1 && <ShieldCheck className="w-5 h-5 md:w-6 md:h-6" />}
+                  {i === 2 && <Heart className="w-5 h-5 md:w-6 md:h-6" />}
+                  {i === 3 && <UserCheck className="w-5 h-5 md:w-6 md:h-6" />}
                 </div>
                 <h3 className="text-lg font-bold text-white font-serif-premium">{item.title}</h3>
-                <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
+                <p className="text-gray-400 text-[11px] md:text-xs leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Final CTA - Elegant & Clean */}
-      <section className="py-24 px-6 text-center space-y-10 bg-white">
+      {/* Final CTA - High Conversion */}
+      <section className="py-20 md:py-32 px-6 text-center space-y-10 bg-white">
          <div className="max-w-2xl mx-auto space-y-6">
-           <h2 className="text-4xl md:text-7xl font-serif-premium text-[#1A1A1A] leading-tight font-bold italic">
+           <h2 className="text-3xl md:text-7xl font-serif-premium text-[#1A1A1A] leading-tight font-bold italic">
              O realce que você deseja, <br/><span className="text-[#B68D40] not-italic">ao seu alcance.</span>
            </h2>
            <p className="text-base md:text-lg text-gray-500 font-light max-w-lg mx-auto leading-relaxed">
@@ -389,7 +426,7 @@ const LandingPage: React.FC = () => {
          </div>
          
          <div className="flex flex-col items-center gap-8">
-            <Button variant="secondary" onClick={openWhatsApp} className="px-16 py-7 text-lg shadow-2xl">
+            <Button variant="secondary" onClick={openWhatsApp} className="px-16 py-7 text-base md:text-lg shadow-2xl">
               CLIQUE AQUI PARA AGENDAR
             </Button>
             <div className="flex flex-wrap justify-center items-center gap-8 text-gray-400 text-[9px] uppercase tracking-[0.4em] font-black">
@@ -400,7 +437,7 @@ const LandingPage: React.FC = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#1A1A1A] py-20 px-6 text-white text-center md:text-left">
+      <footer className="bg-[#1A1A1A] py-16 px-6 text-white text-center md:text-left">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-16">
           <div className="space-y-6">
             <span className="text-5xl md:text-7xl font-signature text-[#B68D40] block">Renata Sacomam</span>
@@ -466,19 +503,37 @@ export default function App() {
          </div>
          
          <motion.div 
-           initial={{ opacity: 0, scale: 0.9 }}
-           animate={{ opacity: 1, scale: 1 }}
-           className="relative max-w-xs w-full bg-white/80 backdrop-blur-2xl rounded-[3rem] p-10 shadow-2xl text-center space-y-10 border border-[#B68D40]/10"
+           initial={{ opacity: 0, scale: 0.9, y: 20 }}
+           animate={{ opacity: 1, scale: 1, y: 0 }}
+           className="relative max-w-xs w-full bg-white/80 backdrop-blur-2xl rounded-[3rem] p-10 pt-24 shadow-2xl text-center space-y-8 border border-[#B68D40]/10"
          >
+            {/* FLOATING HERO PHOTO IN ENTRY SCREEN */}
+            <div className="absolute -top-16 left-1/2 -translate-x-1/2 z-20">
+               <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1.5 bg-gradient-to-tr from-[#B68D40] via-white to-[#B68D40] shadow-[0_15px_35px_rgba(182,141,64,0.6)] animate-floating">
+                  <div className="w-full h-full rounded-full border-[4px] border-white p-0.5 overflow-hidden">
+                    <div className="w-full h-full rounded-full border border-[#B68D40]/20 overflow-hidden bg-[#FDFBF7]">
+                      <img 
+                        src={IMAGES.quizPortrait} 
+                        className="w-full h-full object-cover object-[center_20%] scale-[1.25] translate-y-1"
+                        alt="Dra. Renata Sacomam"
+                      />
+                    </div>
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 bg-white p-1.5 rounded-full shadow-md border border-[#B68D40]/20">
+                    <Sparkles className="w-3.5 h-3.5 text-[#B68D40]" />
+                  </div>
+               </div>
+            </div>
+
             <div className="space-y-4">
               <span className="text-4xl font-signature text-[#B68D40]">Seja bem-vinda</span>
               <h1 className="text-2xl font-serif-premium font-bold text-[#1A1A1A] leading-tight">Dra. Renata Sacomam</h1>
-              <p className="text-gray-400 text-xs leading-relaxed font-light px-2">Especialista em realçar sua beleza natural com sofisticação.</p>
+              <p className="text-gray-400 text-[11px] leading-relaxed font-light px-2">Especialista em realçar sua beleza natural com sofisticação e segurança.</p>
             </div>
             
             <div className="flex flex-col gap-4">
-               <Button onClick={startQuiz} variant="secondary" className="w-full py-5 text-xs uppercase tracking-[0.3em] font-black shadow-xl">
-                 Avaliação Grátis
+               <Button onClick={startQuiz} variant="secondary" className="w-full py-5 text-[10px] uppercase tracking-[0.3em] font-black shadow-xl">
+                 COMEÇAR AVALIAÇÃO
                </Button>
                <button onClick={skipToSite} className="text-[9px] text-gray-300 font-black uppercase tracking-[0.3em] hover:text-[#B68D40] flex items-center justify-center gap-2 transition-colors">
                  Acessar site direto <ArrowRight className="w-3 h-3" />
